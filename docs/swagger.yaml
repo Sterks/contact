@@ -1,0 +1,270 @@
+basePath: /
+definitions:
+  domain.Contact:
+    properties:
+      age:
+        example: 30
+        type: integer
+      company:
+        example: Tech Corp
+        type: string
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      department:
+        example: Engineering
+        type: string
+      email:
+        example: john.doe@example.com
+        type: string
+      id:
+        example: 550e8400-e29b-41d4-a716-446655440001
+        type: string
+      is_active:
+        example: true
+        type: boolean
+      name:
+        example: John Doe
+        type: string
+      phone:
+        example: "+1234567890"
+        type: string
+      position:
+        example: Software Engineer
+        type: string
+      salary:
+        example: 75000
+        type: number
+      updated_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+    type: object
+  domain.QueryResult:
+    properties:
+      '@odata.context':
+        example: /contacts/query
+        type: string
+      '@odata.count':
+        example: 100
+        type: integer
+      '@odata.nextLink':
+        example: /contacts/query?$skip=20&$top=10
+        type: string
+      '@odata.totalCount':
+        example: 100
+        type: integer
+      value: {}
+    type: object
+host: localhost:8001
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: A RESTful API for managing contacts with OData-like query capabilities
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Contact API
+  version: "1.0"
+paths:
+  /contacts:
+    get:
+      consumes:
+      - application/json
+      description: Get a list of all contacts
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/domain.Contact'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get all contacts
+      tags:
+      - contacts
+    post:
+      consumes:
+      - application/json
+      description: Create a new contact with the provided information
+      parameters:
+      - description: Contact information
+        in: body
+        name: contact
+        required: true
+        schema:
+          $ref: '#/definitions/domain.Contact'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/domain.Contact'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Create a new contact
+      tags:
+      - contacts
+  /contacts/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a contact by ID
+      parameters:
+      - description: Contact ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Delete contact
+      tags:
+      - contacts
+    get:
+      consumes:
+      - application/json
+      description: Get a specific contact by its ID
+      parameters:
+      - description: Contact ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.Contact'
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get contact by ID
+      tags:
+      - contacts
+    put:
+      consumes:
+      - application/json
+      description: Update an existing contact by ID
+      parameters:
+      - description: Contact ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Updated contact information
+        in: body
+        name: contact
+        required: true
+        schema:
+          $ref: '#/definitions/domain.Contact'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.Contact'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Update contact
+      tags:
+      - contacts
+  /contacts/query:
+    get:
+      consumes:
+      - application/json
+      description: Get contacts with OData-like query parameters
+      parameters:
+      - description: Filter expression (e.g., name eq 'John')
+        in: query
+        name: $filter
+        type: string
+      - description: Order by expression (e.g., name asc, email desc)
+        in: query
+        name: $orderby
+        type: string
+      - description: Number of records to return
+        in: query
+        name: $top
+        type: integer
+      - description: Number of records to skip
+        in: query
+        name: $skip
+        type: integer
+      - description: Fields to select (e.g., name,email)
+        in: query
+        name: $select
+        type: string
+      - description: Search term
+        in: query
+        name: $search
+        type: string
+      - description: Include count in response
+        in: query
+        name: $count
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.QueryResult'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get contacts with dynamic query
+      tags:
+      - contacts
+schemes:
+- http
+- https
+swagger: "2.0"
+tags:
+- description: Operations about contacts
+  name: contacts

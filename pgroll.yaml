@@ -1,0 +1,2 @@
+database_url: "postgres://postgres:password@localhost:5432/contact_db?sslmode=disable"
+migrations_dir: "migrations"

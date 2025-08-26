@@ -1,0 +1,33 @@
+operations:
+- create_table:
+    columns:
+    - default: gen_random_uuid()
+      name: id
+      pk: true
+      type: uuid
+    - name: name
+      type: varchar(255)
+    - name: email
+      type: varchar(255)
+      unique: true
+    - name: phone
+      type: varchar(50)
+    - default: now()
+      name: created_at
+      type: timestamp
+    - default: now()
+      name: updated_at
+      type: timestamp
+    name: contacts
+- create_index:
+    columns:
+      email: {}
+    method: btree
+    name: idx_contacts_email
+    table: contacts
+- create_index:
+    columns:
+      name: {}
+    method: btree
+    name: idx_contacts_name
+    table: contacts

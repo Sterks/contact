@@ -1,0 +1,22 @@
+http:
+  host: 127.0.0.1
+  port: 8001
+  maxHeaderBytes: 20
+  readTimeout: 50s
+  writeTimeout: 50s
+
+database:
+  host: localhost
+  user: postgres
+  password: postgres
+  dbname: contact_db
+  port: 5432
+
+# Ограничения для OData-подобных запросов
+query_limits:
+  max_top: 100          # Максимальное количество записей в $top (1-1000)
+  max_skip: 1000        # Максимальное количество записей в $skip (0-10000)
+  max_filter_len: 1000  # Максимальная длина фильтра (100-5000 символов)
+  max_order_by_len: 200 # Максимальная длина сортировки (50-1000 символов)
+  max_select_len: 100   # Максимальная длина выборки полей (50-500 символов)
+  max_search_len: 50    # Максимальная длина поиска (10-200 символов)

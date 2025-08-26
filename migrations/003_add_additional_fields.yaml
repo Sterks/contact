@@ -1,0 +1,44 @@
+operations:
+- add_column:
+    column:
+      name: age
+      nullable: true
+      type: int
+    table: contacts
+    up: 'TODO: Implement SQL data migration'
+- add_column:
+    column:
+      name: company
+      nullable: true
+      type: varchar(255)
+    table: contacts
+    up: 'TODO: Implement SQL data migration'
+- add_column:
+    column:
+      name: position
+      nullable: true
+      type: varchar(255)
+    table: contacts
+    up: 'TODO: Implement SQL data migration'
+- add_column:
+    column:
+      name: department
+      nullable: true
+      type: varchar(255)
+    table: contacts
+    up: 'TODO: Implement SQL data migration'
+- add_column:
+    column:
+      name: salary
+      nullable: true
+      type: numeric(10, 2)
+    table: contacts
+    up: 'TODO: Implement SQL data migration'
+- add_column:
+    column:
+      default: "true"
+      name: is_active
+      nullable: true
+      type: boolean
+    table: contacts
+    up: 'TODO: Implement SQL data migration'
