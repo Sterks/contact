@@ -22,7 +22,7 @@ func NewHandler(services *service.Services) *Handler {
 }
 
 func (h *Handler) Init(cfg *config.Config) *gin.Engine {
-	router := gin.Default()
+	router := gin.New()
 
 	// Swagger UI
 	router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))

@@ -3,6 +3,7 @@ package delivery
 import (
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"testing"
 
 	"contact/internal/config"
@@ -115,8 +116,8 @@ func TestQueryValidationMiddleware_InvalidFilter(t *testing.T) {
 
 	// Создаем очень длинный фильтр
 	longFilter := "name eq 'John' and email eq 'test@example.com' and phone eq '1234567890' and age gt 25 and company eq 'Test Corp' and position eq 'Developer' and department eq 'Engineering' and salary gt 50000 and is_active eq true"
-	for i := 0; i < 10; i++ {
-		longFilter += " and name ne 'Test'"
+	for i := 0; i < 50; i++ {
+		longFilter += " and name ne 'Test" + strconv.Itoa(i) + "'"
 	}
 
 	w := httptest.NewRecorder()
@@ -176,7 +177,7 @@ func TestQueryValidationMiddleware_InvalidSelect(t *testing.T) {
 	// Создаем очень длинную выборку полей
 	longSelect := "name,email,phone,age,company,position,department,salary,is_active,created_at,updated_at"
 	for i := 0; i < 50; i++ {
-		longSelect += ",field" + string(rune(i))
+		longSelect += ",field" + strconv.Itoa(i)
 	}
 
 	w := httptest.NewRecorder()

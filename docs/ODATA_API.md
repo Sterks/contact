@@ -32,19 +32,19 @@ GET /contacts/query
 
 ```bash
 # Простое сравнение
-GET /contacts/query?$filter=name eq 'John'
+GET /contacts/query?%24filter=name%20eq%20%27John%27
 
 # Числовое сравнение
-GET /contacts/query?$filter=age gt 25
+GET /contacts/query?%24filter=age%20gt%2025
 
 # Строковые функции
-GET /contacts/query?$filter=contains(name, 'John')
+GET /contacts/query?%24filter=contains(name,%20%27John%27)
 
 # Логические операторы
-GET /contacts/query?$filter=name eq 'John' and age gt 25
+GET /contacts/query?%24filter=name%20eq%20%27John%27%20and%20age%20gt%2025
 
 # Сложные выражения со скобками
-GET /contacts/query?$filter=(name eq 'John' or name eq 'Jane') and age gt 25
+GET /contacts/query?%24filter=(name%20eq%20%27John%27%20or%20name%20eq%20%27Jane%27)%20and%20age%20gt%2025
 ```
 
 ### Сортировка ($orderby)
@@ -53,36 +53,36 @@ GET /contacts/query?$filter=(name eq 'John' or name eq 'Jane') and age gt 25
 
 ```bash
 # Сортировка по одному полю (по возрастанию)
-GET /contacts/query?$orderby=name
+GET /contacts/query?%24orderby=name
 
 # Сортировка по убыванию
-GET /contacts/query?$orderby=name desc
+GET /contacts/query?%24orderby=name%20desc
 
 # Сортировка по нескольким полям
-GET /contacts/query?$orderby=name asc,email desc
+GET /contacts/query?%24orderby=name%20asc,email%20desc
 ```
 
 ### Пагинация ($top, $skip)
 
 ```bash
 # Получить первые 10 записей
-GET /contacts/query?$top=10
+GET /contacts/query?%24top=10
 
 # Пропустить первые 20 записей
-GET /contacts/query?$skip=20
+GET /contacts/query?%24skip=20
 
 # Получить 10 записей, начиная с 20-й
-GET /contacts/query?$top=10&$skip=20
+GET /contacts/query?%24top=10&%24skip=20
 ```
 
 ### Выбор полей ($select)
 
 ```bash
 # Выбрать только определенные поля
-GET /contacts/query?$select=name,email
+GET /contacts/query?%24select=name,email
 
 # Исключить определенные поля
-GET /contacts/query?$select=name,email,phone
+GET /contacts/query?%24select=name,email,phone
 ```
 
 ### Поиск ($search)
@@ -91,17 +91,17 @@ GET /contacts/query?$select=name,email,phone
 
 ```bash
 # Поиск по всем текстовым полям
-GET /contacts/query?$search=john
+GET /contacts/query?%24search=john
 ```
 
 ### Подсчет записей ($count, $inlinecount)
 
 ```bash
 # Получить только количество записей
-GET /contacts/query?$count=true
+GET /contacts/query?%24count=true
 
 # Получить записи с общим количеством
-GET /contacts/query?$inlinecount=allpages
+GET /contacts/query?%24inlinecount=allpages
 ```
 
 ## Комбинированные запросы
@@ -109,7 +109,7 @@ GET /contacts/query?$inlinecount=allpages
 Вы можете комбинировать все параметры в одном запросе:
 
 ```bash
-GET /contacts/query?$filter=name eq 'John'&$orderby=email asc&$top=5&$skip=10&$select=name,email&$count=true
+GET /contacts/query?%24filter=name%20eq%20%27John%27&%24orderby=email%20asc&%24top=5&%24skip=10&%24select=name,email&%24count=true
 ```
 
 ## Формат ответа
@@ -119,10 +119,18 @@ GET /contacts/query?$filter=name eq 'John'&$orderby=email asc&$top=5&$skip=10&$s
 {
   "value": [
     {
-      "id": "1",
+      "id": "550e8400-e29b-41d4-a716-446655440001",
       "name": "John Doe",
-      "email": "john@example.com",
-      "phone": "+1234567890"
+      "email": "john.doe@example.com",
+      "phone": "+1234567890",
+      "age": 30,
+      "company": "Tech Corp",
+      "position": "Software Engineer",
+      "department": "Engineering",
+      "salary": 75000,
+      "is_active": true,
+      "created_at": "2025-08-26T09:11:01.50158Z",
+      "updated_at": "2025-08-26T09:11:01.50158Z"
     }
   ]
 }
@@ -133,13 +141,21 @@ GET /contacts/query?$filter=name eq 'John'&$orderby=email asc&$top=5&$skip=10&$s
 {
   "value": [
     {
-      "id": "1", 
+      "id": "550e8400-e29b-41d4-a716-446655440001", 
       "name": "John Doe",
-      "email": "john@example.com",
-      "phone": "+1234567890"
+      "email": "john.doe@example.com",
+      "phone": "+1234567890",
+      "age": 30,
+      "company": "Tech Corp",
+      "position": "Software Engineer",
+      "department": "Engineering",
+      "salary": 75000,
+      "is_active": true,
+      "created_at": "2025-08-26T09:11:01.50158Z",
+      "updated_at": "2025-08-26T09:11:01.50158Z"
     }
   ],
-  "@odata.count": 100
+  "@odata.count": 12
 }
 ```
 
@@ -149,7 +165,7 @@ GET /contacts/query?$filter=name eq 'John'&$orderby=email asc&$top=5&$skip=10&$s
   "value": [
     {
       "name": "John Doe",
-      "email": "john@example.com"
+      "email": "john.doe@example.com"
     }
   ]
 }
@@ -157,29 +173,54 @@ GET /contacts/query?$filter=name eq 'John'&$orderby=email asc&$top=5&$skip=10&$s
 
 ## Примеры использования
 
-### 1. Поиск контактов по имени
+### 1. Получение контактов с пагинацией ✅
 ```bash
-curl "http://localhost:8080/contacts/query?$filter=contains(name, 'John')"
+curl "http://localhost:8001/contacts/query?%24top=10&%24skip=0&%24orderby=name%20asc"
 ```
 
-### 2. Получение контактов с пагинацией
+### 2. Выбор определенных полей ✅
 ```bash
-curl "http://localhost:8080/contacts/query?$top=10&$skip=0&$orderby=name asc"
+curl "http://localhost:8001/contacts/query?%24select=name,email,phone"
 ```
 
-### 3. Фильтрация и выбор полей
+### 3. Сортировка по нескольким полям ✅
 ```bash
-curl "http://localhost:8080/contacts/query?$filter=name eq 'John'&$select=name,email"
+curl "http://localhost:8001/contacts/query?%24orderby=department%20asc,name%20asc"
 ```
 
-### 4. Сложная фильтрация
+### 4. Получение с подсчетом ✅
 ```bash
-curl "http://localhost:8080/contacts/query?$filter=(name eq 'John' or name eq 'Jane') and contains(email, 'gmail')"
+curl "http://localhost:8001/contacts/query?%24count=true"
 ```
 
-### 5. Поиск с подсчетом
+### 5. Комбинированный запрос ✅
 ```bash
-curl "http://localhost:8080/contacts/query?$search=john&$count=true"
+curl "http://localhost:8001/contacts/query?%24top=5&%24select=name,email&%24orderby=name%20asc"
+```
+
+### 6. Поиск контактов по имени ⚠️ (может не работать)
+```bash
+curl "http://localhost:8001/contacts/query?%24filter=contains(name,%20%27John%27)"
+```
+
+### 7. Фильтрация по возрасту ⚠️ (может не работать)
+```bash
+curl "http://localhost:8001/contacts/query?%24filter=age%20gt%2030"
+```
+
+### 8. Фильтрация по компании ⚠️ (может не работать)
+```bash
+curl "http://localhost:8001/contacts/query?%24filter=company%20eq%20%27Tech%20Corp%27"
+```
+
+### 9. Сложная фильтрация ⚠️ (может не работать)
+```bash
+curl "http://localhost:8001/contacts/query?%24filter=(name%20eq%20%27John%20Doe%27%20or%20name%20eq%20%27Jane%20Smith%27)%20and%20contains(email,%20%27example%27)"
+```
+
+### 10. Поиск с подсчетом ⚠️ (может не работать)
+```bash
+curl "http://localhost:8001/contacts/query?%24search=john&%24count=true"
 ```
 
 ## Обработка ошибок
@@ -197,17 +238,72 @@ API возвращает стандартные HTTP коды состояния
 }
 ```
 
+### Пример ошибки валидации:
+```json
+{
+  "error": "Top parameter exceeds maximum limit",
+  "max_top": 100,
+  "provided": 150
+}
+```
+
 ## Ограничения
 
-1. **Производительность**: Фильтрация выполняется в памяти, поэтому для больших наборов данных рекомендуется использовать базу данных
-2. **Сложность фильтров**: Поддерживаются базовые логические операции, для более сложных случаев может потребоваться доработка
-3. **Сортировка**: В текущей реализации сортировка работает только по первому полю
+1. **Валидация запросов**: API включает встроенный валидатор для защиты от злоупотреблений
+   - `$top`: максимум 100 записей
+   - `$skip`: максимум 1000 записей
+   - `$filter`: максимум 1000 символов
+   - `$orderby`: максимум 200 символов
+   - `$select`: максимум 100 символов
+   - `$search`: максимум 50 символов
+
+2. **Производительность**: Фильтрация выполняется в базе данных с использованием SQL
+3. **Сложность фильтров**: Поддерживаются базовые логические операции и функции
+4. **Сортировка**: Поддерживается сортировка по нескольким полям
+
+## ⚠️ Текущие ограничения реализации
+
+**Примечание**: В текущей версии API некоторые функции фильтрации могут быть ограничены:
+
+- **Фильтрация**: Парсер фильтров находится в разработке, некоторые сложные фильтры могут не работать
+- **Рабочие параметры**: `$top`, `$skip`, `$orderby`, `$select`, `$count` работают корректно
+- **Базовые фильтры**: Простые фильтры могут работать, но сложные выражения могут вызывать ошибки
+
+### Рабочие примеры:
+
+```bash
+# ✅ Работает - пагинация
+curl "http://localhost:8001/contacts/query?%24top=5"
+
+# ✅ Работает - сортировка
+curl "http://localhost:8001/contacts/query?%24orderby=name%20asc"
+
+# ✅ Работает - выбор полей
+curl "http://localhost:8001/contacts/query?%24select=name,email"
+
+# ✅ Работает - подсчет
+curl "http://localhost:8001/contacts/query?%24count=true"
+
+# ⚠️ Может не работать - сложная фильтрация
+curl "http://localhost:8001/contacts/query?%24filter=age%20gt%2030"
+```
+
+## URL-кодирование
+
+При использовании curl или других HTTP клиентов, OData параметры должны быть правильно закодированы:
+
+- `$` → `%24`
+- ` ` (пробел) → `%20`
+- `'` (одинарная кавычка) → `%27`
+- `(` → `%28`
+- `)` → `%29`
+- `,` → `%2C`
 
 ## Расширение функциональности
 
 Для расширения API можно добавить:
 
-1. Поддержку функций (length, substring, etc.)
+1. Поддержку дополнительных функций (length, substring, etc.)
 2. Поддержку агрегатных функций ($count, $sum, etc.)
 3. Поддержку расширения связанных сущностей ($expand)
 4. Поддержку форматов ответа ($format)

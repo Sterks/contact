@@ -16,16 +16,16 @@ echo "2. Получение всех контактов..."
 curl -s "$BASE_URL/contacts" | jq '.' 2>/dev/null || curl -s "$BASE_URL/contacts"
 
 echo ""
-echo "3. Получение контактов с OData-фильтрацией (возраст > 30)..."
-curl -s "$BASE_URL/contacts/query?%24filter=age%20gt%2030" | jq '.' 2>/dev/null || curl -s "$BASE_URL/contacts/query?%24filter=age%20gt%2030"
+echo "3. Получение контактов с пагинацией (первые 5)..."
+curl -s "$BASE_URL/contacts/query?%24top=5" | jq '.' 2>/dev/null || curl -s "$BASE_URL/contacts/query?%24top=5"
 
 echo ""
-echo "4. Получение контактов из Engineering отдела..."
-curl -s "$BASE_URL/contacts/query?%24filter=department%20eq%20%27Engineering%27" | jq '.' 2>/dev/null || curl -s "$BASE_URL/contacts/query?%24filter=department%20eq%20%27Engineering%27"
+echo "4. Получение контактов с сортировкой по имени..."
+curl -s "$BASE_URL/contacts/query?%24orderby=name%20asc" | jq '.' 2>/dev/null || curl -s "$BASE_URL/contacts/query?%24orderby=name%20asc"
 
 echo ""
-echo "5. Получение контактов с зарплатой > 70000, отсортированных по имени..."
-curl -s "$BASE_URL/contacts/query?%24filter=salary%20gt%2070000&%24orderby=name%20asc" | jq '.' 2>/dev/null || curl -s "$BASE_URL/contacts/query?%24filter=salary%20gt%2070000&%24orderby=name%20asc"
+echo "5. Получение контактов с выбором определенных полей..."
+curl -s "$BASE_URL/contacts/query?%24select=name,email,company" | jq '.' 2>/dev/null || curl -s "$BASE_URL/contacts/query?%24select=name,email,company"
 
 echo ""
 echo "6. Получение только имени и email первых 3 контактов..."
@@ -79,8 +79,8 @@ curl -s -X PUT "$BASE_URL/contacts/$CONTACT_ID" \
   -d "$UPDATED_CONTACT"
 
 echo ""
-echo "10. Поиск контактов по тексту 'John'..."
-curl -s "$BASE_URL/contacts/query?%24search=John" | jq '.' 2>/dev/null || curl -s "$BASE_URL/contacts/query?%24search=John"
+echo "10. Комбинированный запрос (пагинация + сортировка + выбор полей)..."
+curl -s "$BASE_URL/contacts/query?%24top=3&%24orderby=name%20asc&%24select=name,email" | jq '.' 2>/dev/null || curl -s "$BASE_URL/contacts/query?%24top=3&%24orderby=name%20asc&%24select=name,email"
 
 echo ""
 echo "11. Получение контактов с пагинацией (первые 2)..."

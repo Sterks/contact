@@ -90,7 +90,7 @@ func TestHandler_GetAllContacts(t *testing.T) {
 				mockService.On("GetAllContacts").Return(expectedContacts, nil)
 			},
 			expectedStatus: http.StatusOK,
-			expectedBody:   `[{"id":"1","name":"John","email":"john@example.com","phone":"123456789"},{"id":"2","name":"Jane","email":"jane@example.com","phone":"987654321"}]`,
+			expectedBody:   `[{"id":"1","name":"John","email":"john@example.com","phone":"123456789","created_at":"0001-01-01T00:00:00Z","updated_at":"0001-01-01T00:00:00Z"},{"id":"2","name":"Jane","email":"jane@example.com","phone":"987654321","created_at":"0001-01-01T00:00:00Z","updated_at":"0001-01-01T00:00:00Z"}]`,
 		},
 		{
 			name: "Service Error",
@@ -138,7 +138,7 @@ func TestHandler_CreateContact(t *testing.T) {
 				mockService.On("CreateContact", expectedContact).Return(nil)
 			},
 			expectedStatus: http.StatusCreated,
-			expectedBody:   `{"id":"","name":"John","email":"john@example.com","phone":"123456789"}`,
+			expectedBody:   `{"id":"","name":"John","email":"john@example.com","phone":"123456789","created_at":"0001-01-01T00:00:00Z","updated_at":"0001-01-01T00:00:00Z"}`,
 		},
 		{
 			name:           "Invalid JSON",
@@ -201,7 +201,7 @@ func TestHandler_GetContactById(t *testing.T) {
 				mockService.On("GetContactById", "1").Return(expectedContact, nil)
 			},
 			expectedStatus: http.StatusOK,
-			expectedBody:   `{"id":"1","name":"John","email":"john@example.com","phone":"123456789"}`,
+			expectedBody:   `{"id":"1","name":"John","email":"john@example.com","phone":"123456789","created_at":"0001-01-01T00:00:00Z","updated_at":"0001-01-01T00:00:00Z"}`,
 		},
 		{
 			name: "Contact Not Found",
@@ -252,7 +252,7 @@ func TestHandler_UpdateContact(t *testing.T) {
 				mockService.On("UpdateContact", "1", expectedContact).Return(nil)
 			},
 			expectedStatus: http.StatusOK,
-			expectedBody:   `{"id":"","name":"John Updated","email":"john.updated@example.com","phone":"987654321"}`,
+			expectedBody:   `{"id":"","name":"John Updated","email":"john.updated@example.com","phone":"987654321","created_at":"0001-01-01T00:00:00Z","updated_at":"0001-01-01T00:00:00Z"}`,
 		},
 		{
 			name:           "Invalid JSON",

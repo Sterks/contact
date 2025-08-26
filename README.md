@@ -7,6 +7,7 @@ RESTful API для управления контактами с поддержк
 - **CRUD операции** для контактов (создание, чтение, обновление, удаление)
 - **OData-подобные запросы** с поддержкой фильтрации, сортировки, пагинации
 - **Динамические параметры запроса** ($filter, $orderby, $top, $skip, $select, $search)
+- **Валидация ограничений запросов** для защиты от злоупотреблений
 - **Автоматическая документация** с Swagger UI
 - **Миграции базы данных** с помощью pgroll
 - **Моковые данные** для тестирования
@@ -43,6 +44,7 @@ contact/
 - **pgx** - драйвер PostgreSQL
 - **Viper** - конфигурация
 - **Testify** - тестирование
+- **Query Validator** - валидация ограничений OData-запросов
 
 ## 📋 Предварительные требования
 
@@ -183,6 +185,7 @@ curl "http://localhost:8001/contacts/query?%24select=name,email&%24top=5"
 - [Swagger документация](README_SWAGGER.md) - документация API
 - [Миграции базы данных](migrations/README.md) - управление миграциями
 - [OData API](docs/ODATA_API.md) - документация OData-подобных запросов
+- [Валидатор запросов](docs/QUERY_VALIDATOR.md) - ограничения и валидация запросов
 
 ## 🗄️ Структура базы данных
 
@@ -220,6 +223,44 @@ make migrate-up
 ```bash
 make migrate-down
 ```
+
+## 🛡️ Валидация запросов
+
+API включает встроенный валидатор для защиты от злоупотреблений и обеспечения стабильной работы:
+
+### Ограничения по умолчанию
+- **$top**: максимум 100 записей
+- **$skip**: максимум 1000 записей  
+- **$filter**: максимум 1000 символов
+- **$orderby**: максимум 200 символов
+- **$select**: максимум 100 символов
+- **$search**: максимум 50 символов
+
+### Настройка ограничений
+Ограничения настраиваются в `configs/main.yml`:
+
+```yaml
+query_limits:
+  max_top: 100
+  max_skip: 1000
+  max_filter_len: 1000
+  max_order_by_len: 200
+  max_select_len: 100
+  max_search_len: 50
+```
+
+### Примеры валидации
+```bash
+# Превышение лимита $top
+curl "http://localhost:8001/contacts/?%24top=150"
+# Ответ: {"error": "Top parameter exceeds maximum limit", "max_top": 100, "provided": 150}
+
+# Превышение лимита $skip
+curl "http://localhost:8001/contacts/?%24skip=1500"
+# Ответ: {"error": "Skip parameter exceeds maximum limit", "max_skip": 1000, "provided": 1500}
+```
+
+Подробная документация: [docs/QUERY_VALIDATOR.md](docs/QUERY_VALIDATOR.md)
 
 ## 🚀 Разработка
 
